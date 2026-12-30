@@ -1,0 +1,5 @@
+Recovered v1.2 ZIP SHA-256: bed202f6cf6b7f3075a38b63c304bfb1309745d709bf923d7e54f1c71995ab3b
+Archive integrity: PASS
+X3.exe: Windows PE32+ x86-64 console executable
+Source: recovered main.go, go.mod, go.sum, embedded runtime DLL and notice
+No new Windows execution or fresh build performed.
