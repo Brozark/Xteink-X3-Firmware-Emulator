@@ -1,0 +1,8 @@
+Devices/
+qemu/
+*.part
+*.tar.xz
+*.bin
+*.img
+*.log
+X3.exe
