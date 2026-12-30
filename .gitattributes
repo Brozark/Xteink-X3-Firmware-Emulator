@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.log -text
+*.png -text
+*.cpfont -text
+*.dll -text
+*.epub -text
+*.layout -text
+source/build/addon -text
+source/build/entry -text

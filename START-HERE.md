@@ -1,4 +1,6 @@
-# X3 Pocket Reader 1.2 | Windows setup
+# Xteink X3 Firmware Emulator v1.2 | Windows setup
+
+The original v1.2 executable still displays **X3 / Pocket Reader**. This release keeps the tested launcher unchanged under its new project name.
 
 1. Extract the entire release ZIP to a writable user folder (not Program Files). Allow around 2.1 GB per firmware plus downloaded runtime space. No physical reader is needed.
 2. Download your compatible X3 application .bin from its official project. Copy it into Firmware. The public package intentionally omits firmware. This is not a flasher.

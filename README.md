@@ -1,4 +1,6 @@
-# X3 Pocket Reader 1.2 for Windows
+# Xteink X3 Firmware Emulator v1.2 for Windows
+
+The original v1.2 executable still displays **X3 / Pocket Reader**. This release keeps the tested launcher unchanged under its new project name.
 
 **Xteink X3 firmware emulator launcher for Windows 10/11 x64 • CrossInk • CrossPoint • compatible stock images**
 
