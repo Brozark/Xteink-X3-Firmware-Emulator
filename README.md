@@ -15,7 +15,7 @@ The captures were taken on the corresponding native Linux engine. The project au
 ## Download and use
 
 1. Get the Windows 1.2 public ZIP from this repository's Releases and extract it into a writable folder.
-2. Download a compatible original X3 firmware app from its own official provider. For CrossInk 2.1.0 use [this release](https://github.com/uxjulia/CrossInk/releases/tag/v2.1.0). The public launcher does not bundle firmware images.
+2. Download a compatible original X3 firmware from its own official provider. For CrossInk 2.1.0 use [this release](https://github.com/uxjulia/CrossInk/releases/tag/v2.1.0). The public launcher does not bundle firmware images.
 3. Copy your .bin into the Firmware folder and double-click X3.exe.
 4. Pick its number. Approve the one-time download of eink-qemu 0.12.2 from upstream. The launcher verifies SHA-256 and extracts tar.xz internally.
 5. Add an EPUB if desired. Focus the panel and use arrows, Enter, Esc/Backspace and P. Close the panel before choosing another firmware.
