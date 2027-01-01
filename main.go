@@ -2,7 +2,6 @@ package main
 
 import (
 	"archive/tar"
-	"bufio"
 	"bytes"
 	"crypto/sha256"
 	_ "embed"
@@ -11,10 +10,8 @@ import (
 	"io"
 	"net/http"
 	"os"
-	"os/exec"
 	"path"
 	"path/filepath"
-	"strconv"
 	"strings"
 	"time"
 )
@@ -41,28 +38,10 @@ func ensureSDL(dir string) {
 	}
 	fmt.Println("Installed SDL3 3.4.22 for Windows x64.")
 }
-
-var input = bufio.NewReader(os.Stdin)
-
-func ask(q string) string {
-	fmt.Print(q)
-	v, e := input.ReadString('\n')
-	if e != nil {
-		os.Exit(0)
-	}
-	return strings.Trim(strings.TrimSpace(v), "\"")
-}
 func check(e error) {
 	if e != nil {
 		panic(e)
 	}
-}
-func run(dir, bin string, args ...string) {
-	c := exec.Command(bin, args...)
-	c.Dir = dir
-	c.Stdout = os.Stdout
-	c.Stderr = os.Stderr
-	check(c.Run())
 }
 func hash(file string) string {
 	f, e := os.Open(file)
@@ -156,12 +135,7 @@ func hashIf(p string) string {
 	return hash(p)
 }
 func exists(p string) bool { _, e := os.Stat(p); return e == nil }
-func start(path string) {
-	defer func() {
-		if r := recover(); r != nil {
-			fmt.Println("Stopped:", r)
-		}
-	}()
+func prepare(path string) string {
 	path, e := filepath.Abs(path)
 	check(e)
 	if !strings.EqualFold(filepath.Ext(path), ".bin") {
@@ -172,16 +146,12 @@ func start(path string) {
 	cli := filepath.Join(root, "qemu", "bin", "eink-qemu.exe")
 	cpu := filepath.Join(root, "qemu", "bin", "qemu-system-riscv32.exe")
 	if !exists(cli) || !exists(cpu) || !exists("qemu/installed") {
-		if !strings.EqualFold(ask("Set up eink-qemu 0.12.2 (reuse cached files, download missing files)? [Y/n] "), "n") {
-			fetch("eink-qemu-riscv32-softmmu-0.12.2-x86_64-w64-mingw32.tar.xz", "7a3282ab255d650121654ae8b93eb1a04e9363a222155819370b91a1e215eb3e", "qemu/bin", "qemu/share/qemu")
-			fetch("eink-qemu-cli-0.12.2-x86_64-pc-windows-msvc.tar.xz", "d2a08dfb1a6ef85919d404aa99ded9fc4117a6677c9ea1a223f3a98919481078", "qemu/bin")
-			if !exists(cpu) || !exists(cli) || !exists("qemu/share/qemu/esp32c3-rom.bin") {
-				panic("Incomplete emulator installation")
-			}
-			check(os.WriteFile("qemu/installed", []byte("0.12.2"), 0644))
-		} else {
-			return
+		fetch("eink-qemu-riscv32-softmmu-0.12.2-x86_64-w64-mingw32.tar.xz", "7a3282ab255d650121654ae8b93eb1a04e9363a222155819370b91a1e215eb3e", "qemu/bin", "qemu/share/qemu")
+		fetch("eink-qemu-cli-0.12.2-x86_64-pc-windows-msvc.tar.xz", "d2a08dfb1a6ef85919d404aa99ded9fc4117a6677c9ea1a223f3a98919481078", "qemu/bin")
+		if !exists(cpu) || !exists(cli) || !exists("qemu/share/qemu/esp32c3-rom.bin") {
+			panic("Incomplete emulator installation")
 		}
+		check(os.WriteFile("qemu/installed", []byte("0.12.2"), 0644))
 	}
 	ensureSDL(filepath.Dir(cpu))
 	d := filepath.Join(root, "Devices", key[:20])
@@ -200,46 +170,5 @@ func start(path string) {
 		run(tmp, cli, "sd", "put", "card.img", filepath.Join(root, "SD", "books"), filepath.Join(root, "SD", "fonts"))
 		check(os.Rename(filepath.Join(tmp, "card.img"), filepath.Join(d, "card.img")))
 	}
-	for strings.EqualFold(ask("Add an EPUB before boot? [y/N] "), "y") {
-		book := ask("Drop EPUB here and press Enter: ")
-		if strings.EqualFold(filepath.Ext(book), ".epub") {
-			book, e = filepath.Abs(book)
-			check(e)
-			run(d, cli, "sd", "put", "card.img", book, "--to", "/books")
-		}
-	}
-	fmt.Println("Starting X3. Allow a minute. Click reader, use arrows, Enter, Esc and P. Close the reader to switch.")
-	run(d, cpu, "-L", filepath.Join(root, "qemu", "share", "qemu"), "-machine", "x3", "-drive", "file=flash.bin,if=mtd,format=raw", "-drive", "file=card.img,if=sd,format=raw", "-chardev", "file,id=cdc,path=boot.log", "-serial", "null", "-global", "driver=misc.esp32s3.usb_serial_jtag,property=chardev,value=cdc", "-monitor", "none", "-display", "sdl,show-cursor=on", "-nic", "none", "-icount", "shift=0,sleep=on")
-}
-func main() {
-	exe, _ := os.Executable()
-	if len(os.Args) > 1 {
-		p, _ := filepath.Abs(os.Args[1])
-		check(os.Chdir(filepath.Dir(exe)))
-		start(p)
-	} else {
-		check(os.Chdir(filepath.Dir(exe)))
-	}
-	for {
-		fmt.Println("\n   X3  /  Pocket Reader 1.2     |     powered by eink-qemu\n   --------------------------------------------------")
-		entries, _ := os.ReadDir("Firmware")
-		var paths []string
-		for _, v := range entries {
-			if !v.IsDir() && strings.EqualFold(filepath.Ext(v.Name()), ".bin") {
-				paths = append(paths, filepath.Join("Firmware", v.Name()))
-				fmt.Printf("   %d    %s\n", len(paths), v.Name())
-			}
-		}
-		fmt.Println("\n   Put more .bin files in Firmware or drag one here.\n   Q    Quit")
-		s := ask("\n   Number or file path > ")
-		if strings.EqualFold(s, "q") {
-			return
-		}
-		if n, e := strconv.Atoi(s); e == nil && n > 0 && n <= len(paths) {
-			s = paths[n-1]
-		}
-		if s != "" {
-			start(s)
-		}
-	}
+	return d
 }

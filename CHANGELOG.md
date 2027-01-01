@@ -1,9 +1,7 @@
-# Changelog
+# v2.0 beta 2
 
-## v1.2.0 (experimental)
+Made by Brozark. Refreshed workspace, black and white shells, revised top, edge and front controls, and SD usage indicator. Native Windows testing pending.
 
-- Fix SDL3 loading by embedding the official Windows x64 SDL3 3.4.22 DLL and installing it beside QEMU, with checksum verification and license.
-- Retain v1.1 internal XZ/tar extraction, avoiding dependence on Windows tar's external xz executable.
-- Retain firmware-specific persistent virtual devices, app selection and EPUB import.
-- Public packaging excludes the original firmware image; no changes to the tested launcher executable or source.
-- Add installation, troubleshooting, build, licensing and testing documentation.
+# v2.0 beta
+
+Graphical local launcher, compact X3 frame, seven clickable keys, screen navigation, zoom, PNG capture, firmware import and offline SD file management. Read README.md for tested platforms and remaining limitations.

@@ -1,7 +1,7 @@
-# Xteink X3 Firmware Emulator v1.2 (experimental)
+# v2.0 beta 2
 
-The original v1.2 executable still displays **X3 / Pocket Reader**. This release keeps the tested launcher unchanged under its new project name.
+Made by Brozark. Refreshed workspace, black and white shells, revised top, edge and front controls, and SD usage indicator. Native Windows testing pending.
 
-Portable Windows x64 firmware launcher using upstream eink-qemu 0.12.2. Includes the original v1.2 executable and source, built-in SDL3 loading fix, internal XZ extraction, fonts, test EPUB and documentation. Obtain a compatible X3 .bin from its own provider and put it in Firmware. No Ubuntu, WSL or compiler required for normal operation.
+# v2.0 beta
 
-The author reported Windows operation with CrossInk. Stock, CrossPoint and other firmware versions are intended for experimentation and not universally verified. The emulator is downloaded from upstream after approval and does not flash the physical reader. The executable is unsigned. Verify SHA256 and read START-HERE.md.
+Graphical local launcher, compact X3 frame, seven clickable keys, screen navigation, zoom, PNG capture, firmware import and offline SD file management. Read README.md for tested platforms and remaining limitations.

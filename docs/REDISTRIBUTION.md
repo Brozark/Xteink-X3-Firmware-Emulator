@@ -1,6 +1,6 @@
 # Redistribution audit
 
-This public version repackages the user's exact v1.2 launcher executable and original Go source. It removes the previously bundled original CrossInk full firmware binary. Users obtain trusted firmware directly from upstream. The original runtime is downloaded by the launcher from upstream after confirmation; no QEMU package, bootloader or vendor ROM image is re-hosted in this ZIP. The public release contains no real-device dump or personal storage.
+This beta replaces the v1.2 console launcher with a new graphical frontend. The package omits reader firmware and downloads the runtime directly from upstream with user approval.
 
 | Component | Licensing and handling |
 |---|---|

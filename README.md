@@ -1,42 +1,42 @@
-# Xteink X3 Firmware Emulator v1.2 for Windows
+# Xteink X3 Firmware Emulator 2.0 beta 2 • Windows x64
 
-The original v1.2 executable still displays **X3 / Pocket Reader**. This release keeps the tested launcher unchanged under its new project name.
+Try compatible X3 application firmware in a compact, resizable reader with clickable buttons and a visual FAT32 card browser. Powered by [eink-qemu](https://github.com/serialx/eink-qemu) 0.12.2. Made by Brozark (Supriyo Paul) and contributors. Unofficial community project.
 
-**Xteink X3 firmware emulator launcher for Windows 10/11 x64 • CrossInk • CrossPoint • compatible stock images**
+**[Get the Windows x64 build from Releases](https://github.com/Brozark/Xteink-X3-Firmware-Emulator/releases)** · Select **Xteink-X3-v2.0-beta2-Windows-x64.zip** under Assets. GitHub's automatic source archives require a build.
 
-A small portable launcher built around [serialx/eink-qemu](https://github.com/serialx/eink-qemu). Run compatible ESP32-C3 X3 firmware binaries on your PC with a virtual e-ink panel and a persistent virtual microSD card, without repeatedly flashing the physical reader.
+## What's new since v1.2
 
-| Linux-engine test capture | Home screen |
-|---|---|
-| ![CrossInk boot](screenshots/CrossInk-Boot.png) | ![CrossInk home](screenshots/CrossInk-Home.png) |
+Select a firmware in a graphical library, switch between black and white X3 frames, and use the mouse or keyboard to turn pages. Each firmware keeps its own virtual SD card. Drag in books, inspect folders and export files while the reader is stopped.
 
-The captures were taken on the corresponding native Linux engine. The project author reported the Windows application worked in his setup after the extraction and SDL3 fixes. Other Windows versions and firmware combinations have not been independently tested.
+![Live reader](screenshots/reader.png)
 
-## Download and use
+## Quick start
 
-1. Get the Windows 1.2 public ZIP from this repository's Releases and extract it into a writable folder.
-2. Download a compatible original X3 firmware from its own official provider. For CrossInk 2.1.0 use [this release](https://github.com/uxjulia/CrossInk/releases/tag/v2.1.0). The public launcher does not bundle firmware images.
-3. Copy your .bin into the Firmware folder and double-click X3.exe.
-4. Pick its number. Approve the one-time download of eink-qemu 0.12.2 from upstream. The launcher verifies SHA-256 and extracts tar.xz internally.
-5. Add an EPUB if desired. Focus the panel and use arrows, Enter, Esc/Backspace and P. Close the panel before choosing another firmware.
+1. Extract **all** files into a new writable folder on Windows x64. Use a separate folder from v1.2. Leave 2.1 GB free per virtual device plus space for the runtime. Edge or Chrome is recommended.
+2. Launch **X3.exe**. This unsigned beta opens a private loopback interface in an app window or your default browser. No Ubuntu, WSL or developer tools required. Keep the local session URL private. Only run trusted firmware.
+3. Import a compatible original X3 application .bin or drag it into the library. Use a unique filename. Firmware is not included. The [CrossInk Bangla project](https://github.com/Brozark/CrossInk-Bangla-Edition) is one option.
+4. Choose Start reader or SD card. Approve the verified upstream runtime download on first use. Allow time for setup and boot. No physical reader is connected or flashed.
+5. Click the virtual buttons or press the arrow keys, Enter, Esc, Backspace or P. The left and right screen halves send Up and Down. This is a control shortcut, not touchscreen emulation. Use +, − and Fit for scaling. Save PNG captures the virtual panel.
+6. Stop the reader before switching firmware or editing storage. Use **Exit app** when finished. Closing only the window leaves the service running for up to about 150 seconds after its last request. The same folder cannot run two v2 copies at once.
 
-Read [START-HERE.md](START-HERE.md) for setup, key bindings and troubleshooting.
+## Device finish and controls
 
-## Features and boundaries
+Switch between Black and White in the sidebar during a session. The frame uses the [X3 body dimensions](https://www.xteink.com/products/xteink-x3) as a guide. Button locations are approximate and the click targets extend beyond the visible edges. Hover for labels. The top key sends Power, the left and right edges send Up and Down, and the lower pairs send Back / Confirm and Left / Right. Firmware settings can change what these inputs do.
 
-- Runs compatible actual firmware images through the existing QEMU hardware emulation engine.
-- Windows x64 launcher with console file selection and drag-and-drop.
-- Separate flash and 2,050 MiB virtual SD card per firmware SHA-256.
-- Imports EPUBs and packaged Akshar font families into a virtual card; can add EPUBs before later boots.
-- SDL3 3.4.22 included inside the launcher, with its license.
-- No WSL, Python or compiler required for normal usage.
-- Intended as a way to try compatible CrossInk, CrossPoint and stock X3 images. **Only specific CrossInk use is confirmed**. Encrypted/update-container firmware, partition dependencies, full device dumps, X4 Pro and other targets may fail. No universal stock support is claimed.
-- No NIC in the configured emulator, no USB flashing, no guarantee of physical device behavior.
+![White finish](screenshots/white.png)
 
-## Developer information
+## Virtual SD card
 
-Original Go source and dependency locks are included. See [build instructions](docs/BUILD.md), [testing and troubleshooting](docs/TESTING.md), and [redistribution audit](docs/REDISTRIBUTION.md). The public release uses the recovered X3.exe bytes unchanged; it omits the original bundled CrossInk image. The project does not redistribute QEMU archives, which the launcher retrieves from the original upstream release.
+![SD browser](screenshots/card.png)
 
-## Credits and license
+Select a firmware and open SD card. Click a folder to enter it, Up to navigate back or a filename to download it. Use New folder or Add files, or drop individual files into the file list. Import limit is 256 MiB per file. Use unique names. Folder deletion is recursive and permanent. Avoid changing hidden settings folders. Back up Devices before making changes. Initial cards contain the supplied sample EPUB and fonts. Later edits to the seed SD folder do not update existing cards.
 
-Thanks to serialx and all eink-qemu/QEMU contributors, the CrossInk and CrossPoint teams, SDL, Go, ulikunitz/xz and Noto. Supriyo Paul directed this AI-assisted launcher project and tested it on Windows. [Credits](CREDITS.md) and [license notices](licenses/) explain ownership. The launcher is offered under [MIT](LICENSE); dependencies retain their own licenses. This is an independent project with no endorsement by Xteink or upstream developers.
+Each firmware hash has its own Devices subfolder. Keep the same .bin to revisit saved data. Never open the same image from another program while in use. Stop and restart are emulator shutdowns, so avoid using them during firmware updates or writes.
+
+## Testing and recovery
+
+CrossInk Bangla was exercised on the Linux test host with the same Go backend, Chromium interface and real X3 emulator. The Windows GUI executable was cross-compiled. The project author reported a successful Beta 2 trial. Independent testing of native Windows startup, runtime installation and input is pending. Stock and CrossPoint are unverified. Expect a short display delay from periodic panel captures. Networking inside the virtual device is disabled.
+
+If the panel stays blank, stop the reader and check engine.log and boot.log inside Devices. If setup fails, check disk space, file permissions and GitHub connectivity. Do not bypass Windows security controls. To revert, exit and reopen your previous v1.2 installation. Keep original backups before copying data between versions.
+
+See [credits](CREDITS.md), [licences](docs/REDISTRIBUTION.md) and [build notes](docs/BUILD.md).

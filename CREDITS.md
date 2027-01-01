@@ -5,6 +5,6 @@
 - [SDL](https://github.com/libsdl-org/SDL) — panel integration dependency.
 - [Go](https://go.dev/) and [ulikunitz/xz](https://github.com/ulikunitz/xz) — launcher language and internal XZ decompression.
 - [Noto](https://github.com/notofonts) — font source.
-- Supriyo Paul — project direction and reported Windows testing; ChatGPT — AI-assisted implementation, debugging and packaging.
+- Supriyo Paul — project direction and reported v1.2 Windows testing; ChatGPT — AI-assisted implementation, debugging and packaging.
 
 No affiliation or endorsement is implied.
